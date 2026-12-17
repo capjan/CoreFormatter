@@ -16,6 +16,9 @@ final class CoreSiPrefixResolverTests: XCTestCase {
         // Use XCTAssert and related functions to verify your tests produce the correct
         // results.
         let resolver = SiPrefixResolver.default
+        XCTAssertEqual(resolver.resolve(for: -1234), .kilo)
+        XCTAssertEqual(resolver.resolve(for: -0.001), .milli)
+        XCTAssertEqual(resolver.resolve(for: -1), .none)
         XCTAssertEqual(resolver.resolve(for: 1234), .kilo)
         XCTAssertEqual(resolver.resolve(for: 0), .none)
         XCTAssertEqual(resolver.resolve(for: 999.99), .none)
@@ -34,6 +37,7 @@ final class CoreSiPrefixResolverTests: XCTestCase {
         XCTAssertEqual("1 234 568 kV", formatter.string(for: 1234567890))
         formatter.forcedPrefix = nil
         XCTAssertEqual("1 kV", formatter.string(for: 1234))
+        XCTAssertEqual("-1 kV", formatter.string(for: -1234))
         formatter.forcedPrefix = SiPrefix.none
         formatter.thousandsSeparator = ","
         XCTAssertEqual("1,234 V", formatter.string(for: 1234))

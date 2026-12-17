@@ -26,17 +26,17 @@ public class SiPrefixResolver {
     /// - Parameter value: value for which the most suitable SiPrefix should be determined
     /// - Returns: the most suitable SiPrefix, or the .none SiPrefix
     public func resolve(for value: Double) -> SiPrefix {
-        guard value != 0 else { return .none }
-        guard value > minPrefix.factor else { return minPrefix }
-        guard value < maxPrefix.factor else { return maxPrefix }
+        let magnitude = abs(value)
+        guard magnitude != 0 else { return .none }
+        guard magnitude > minPrefix.factor else { return minPrefix }
+        guard magnitude < maxPrefix.factor else { return maxPrefix }
 
-        let siExponent = resolveSiExponent(for: value)
+        let siExponent = resolveSiExponent(for: magnitude)
         return resolveMap[siExponent] ?? .none
     }
 
     private func resolveSiExponent(for value: Double) -> Int {
-        let absValue = abs(value)
-        let exponent = log10(absValue)
+        let exponent = log10(value)
         let siExponent = Int(floor(exponent / 3)) * 3
         return siExponent
     }
